@@ -20,16 +20,45 @@ We show that bounded compositional structure—ubiquitous in molecular systems�
 ## Repository Structure
 
 ```
-├── cqml_prx.tex          # Main manuscript (LaTeX source)
-├── cqml_prx.pdf          # Compiled manuscript
-├── cover_letter.tex      # Cover letter (LaTeX source)
-├── cover_letter.pdf      # Compiled cover letter
-└── README.md             # This file
+├── cqml_prx.tex                          # Main manuscript (LaTeX source)
+├── cqml_prx.pdf                          # Compiled manuscript
+├── cover_letter.tex                      # Cover letter (LaTeX source)
+├── cover_letter.pdf                      # Compiled cover letter
+├── data/
+│   ├── gradient_scaling.csv              # Table I: Gradient variance data
+│   └── property_prediction.csv           # Table II: Property prediction results
+├── code/
+│   ├── cqml_gradient_experiment.py       # Reproduces Table I
+│   ├── cqml_property_prediction.py       # Reproduces Table II
+│   └── requirements.txt                  # Python dependencies
+└── README.md
 ```
 
-## Citation
+## Reproducing Results
 
-If you find this work useful, please cite:
+### Setup
+```bash
+pip install -r code/requirements.txt
+```
+
+### Table I: Gradient Scaling
+```bash
+python code/cqml_gradient_experiment.py
+```
+Compares CQML (polynomial Θ(n⁻²) decay) vs unstructured VQC (exponential decay) gradient variance across molecule sizes n = 4 to 18 atoms.
+
+### Table II: Property Prediction
+```bash
+python code/cqml_property_prediction.py
+```
+Evaluates CQML on QM9 HOMO energy prediction and ESOL solubility prediction.
+
+## Datasets
+
+- **QM9**: Ramakrishnan et al., Sci. Data 1, 140022 (2014). [DOI](https://doi.org/10.1038/sdata.2014.22)
+- **ESOL**: Delaney, J. Chem. Inf. Comput. Sci. 44, 1000 (2004). [DOI](https://doi.org/10.1021/ci034243x)
+
+## Citation
 
 ```bibtex
 @article{kannan2026cqml,

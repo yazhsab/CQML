@@ -1,0 +1,5 @@
+model,qm9_homo_mae_eV,esol_logS_rmse
+Random Forest + ECFP,0.0089,1.07
+GIN,0.0064,0.81
+Unstructured VQC,NaN,NaN
+CQML,0.0078,0.88
