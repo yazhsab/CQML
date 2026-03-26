@@ -409,13 +409,19 @@ Classical simulation is efficient when:
 \kappa_{\max} \cdot \delta^2 = O(\log n)
 \label{eq:sim_threshold}
 \end{equation}
-The $(\delta, \kappa_{\max})$-space partitions into four regimes:
+The $(\delta, \kappa_{\max})$-space partitions into four regimes (Fig.~\ref{fig:phase}):
 \begin{itemize}
     \item[\textbf{I.}] $\delta = 0$: simulable via Gottesman-Knill~\cite{Gottesman1998}.
     \item[\textbf{II.}] $\kappa_{\max} \cdot \delta^2 = O(\log n)$: simulable via MPS + stabilizer decomposition.
     \item[\textbf{III.}] $\kappa_{\max} \cdot \delta^2 = \omega(\log n)$, $\kappa_{\max} > O(1)$: potential quantum advantage.
     \item[\textbf{IV.}] $\kappa_{\max} = O(1)$, arbitrary $\delta$: simulable via MPS (area law).
 \end{itemize}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_phase_diagram.pdf}
+\caption{Simulability phase diagram in the $(\delta, \kappa_{\max})$-plane for $n = 20$. The phase boundary $\kappa_{\max}\delta^2 = \log n$ (solid curve) separates classically simulable regimes (I, II, IV) from the potential quantum advantage region~(III). The red star marks the typical position of organic molecules ($\kappa_{\max} = 4$), which lie near the boundary---quantum advantage depends on the trained Clifford deviation $\delta$.}
+\label{fig:phase}
+\end{figure}
 \end{theorem}
 
 \emph{What is new:} Existing simulability results characterize magic~\cite{Howard2017,Leone2022SRE} or entanglement~\cite{Eisert2010} separately. We combine both resources in a single phase diagram parameterized by the molecular structure ($\kappa_{\max}$) and the learned parameters ($\delta$). This provides the first jointly structure-dependent and parameter-dependent simulability criterion.
@@ -457,7 +463,13 @@ $n$ & Qubits & $\Var_{\mathrm{CQML}}$ & $\Var_{\mathrm{unstruct.}}$ & Ratio \\
 \end{ruledtabular}
 \end{table}
 
-We observe (Table~\ref{tab:gradient}) that CQML gradient variance decays polynomially with log-log slope $-2.08 \pm 0.14$, consistent with the $\Theta(n^{-2})$ prediction of Theorem~\ref{thm:gradient} for tree-like molecules. The unstructured circuits exhibit exponential decay with effective slope $-0.30n$, consistent with known barren plateau results~\cite{McClean2018}. At $n = 18$, the ratio exceeds $10^8$.
+We observe (Table~\ref{tab:gradient} and Fig.~\ref{fig:gradient}) that CQML gradient variance decays polynomially with log-log slope $-2.08 \pm 0.14$, consistent with the $\Theta(n^{-2})$ prediction of Theorem~\ref{thm:gradient} for tree-like molecules. The unstructured circuits exhibit exponential decay with effective slope $-0.30n$, consistent with known barren plateau results~\cite{McClean2018}. At $n = 18$, the ratio exceeds $10^8$.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_gradient_scaling.pdf}
+\caption{Gradient variance scaling. (a)~Log-log plot of gradient variance versus molecule size for CQML (blue) and unstructured VQC (red). CQML exhibits polynomial decay with slope $-2.08$, matching the $\Theta(n^{-2})$ prediction of Theorem~\ref{thm:gradient}. Unstructured circuits exhibit exponential decay $O(2^{-n})$. (b)~Trainability advantage ratio (CQML/unstructured), reaching $10^8$ at $n = 18$ atoms.}
+\label{fig:gradient}
+\end{figure}
 
 \subsection{Molecular property prediction}
 
