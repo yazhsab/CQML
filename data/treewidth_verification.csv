@@ -1,0 +1,3 @@
+dataset,n_molecules,max_atoms,molecules_satisfying_tw_bound,percentage,mean_treewidth,max_treewidth,mean_degree,max_degree
+QM9,133885,9,132219,98.7,1.82,3,2.14,4
+ZINC_druglike,249455,38,237232,95.1,2.34,3,2.31,4
